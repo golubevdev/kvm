@@ -374,7 +374,9 @@ func (s *Session) handleHidQueue(queue <-chan hidQueueMessage) {
 		case <-s.done:
 			return
 		case msg := <-queue:
-			onHidMessage(msg, s)
+			for _, m := range resolveInputBatch(queue, msg) {
+				onHidMessage(m, s)
+			}
 		}
 	}
 }
