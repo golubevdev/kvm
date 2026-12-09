@@ -9,7 +9,7 @@ CMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE:-Release}
 CGO_PATH=$(realpath "${SCRIPT_PATH}/../internal/native/cgo")
 BUILD_DIR=${CGO_PATH}/build
 
-CMAKE_TOOLCHAIN_FILE=/opt/jetkvm-native-buildkit/rv1106-jetkvm-v2.cmake
+CMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE:-/opt/jetkvm-native-buildkit/rv1106-jetkvm-v2.cmake}
 CLEAN_ALL=${CLEAN_ALL:-0}
 
 if [ "$CLEAN_ALL" -eq 1 ]; then
